@@ -6,3 +6,4 @@ spacy==3.8.11
 scikit-learn
 matplotlib
 joblib
+nltk
