@@ -31,7 +31,6 @@ the pinned dependencies:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
 ```
 
@@ -82,8 +81,10 @@ The classifier is a scikit-learn pipeline with:
 2. `LogisticRegression(max_iter=1000)`, which predicts one of the BBC dataset
    categories: business, entertainment, politics, sport, or technology.
 
-The script evaluates the classifier on `data/bbc_news_tests.csv`, prints its
-accuracy and classification report, and saves:
+The script first removes test articles whose text appears exactly in the
+training data. It then evaluates the classifier on this cleaned test set,
+prints the number of remaining test rows, its accuracy, and a classification
+report. Finally, it saves:
 
 - the trained pipeline to `results/topic_classifier.pkl`;
 - five-fold cross-validation learning curves to
@@ -93,7 +94,8 @@ The learning curves compare training and validation accuracy as the training
 set grows. They should be reviewed for a persistent large gap or falling
 validation performance. The saved curve approaches approximately 100% training
 accuracy and 96% validation accuracy. The saved model obtains approximately
-98% accuracy on the provided test data.
+98% accuracy on the cleaned test data. Removing exact train/test overlap keeps
+the reported test score from benefiting from duplicated articles.
 
 ### 3. Enrich scraped articles
 
@@ -177,3 +179,9 @@ person before making that claim.
   dataset.
 - Scandal scores are relative lexical similarities and should not be treated as
   factual allegations.
+
+## Vocabulary
+
+- **TF (term frequency):** how often a word appears in one article.
+- **IDF (inverse document frequency):** how rare that word is across all
+  training articles.

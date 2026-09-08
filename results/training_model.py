@@ -12,15 +12,13 @@ from sklearn.pipeline import Pipeline
 train_data = pd.read_csv("./data/bbc_news_train.csv")
 test_data = pd.read_csv("./data/bbc_news_tests.csv")
 
-print(" test rows:", len(test_data))
 x_train = train_data["Text"]
 y_train = train_data["Category"]
-x_test = test_data["Text"]
-y_test = test_data["Category"]
 
 train_texts = set(train_data["Text"])
-
-test_data = test_data[~test_data["Text"].isin(train_texts)]
+test_data = test_data[~test_data["Text"].isin(train_texts)].copy()
+x_test = test_data["Text"]
+y_test = test_data["Category"]
 
 print("Train rows:", len(train_data))
 print("Clean test rows:", len(test_data))

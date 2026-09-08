@@ -45,7 +45,6 @@ def scrape_article(url):
     article = BeautifulSoup(response.text, "html.parser")
     headline_tag = article.find("h1")
     headline = headline_tag.get_text(strip=True) if headline_tag else ""
-    # print(headline)
     time_tag = article.find("time")
     date = time_tag.get("datetime", "") if time_tag else ""
     paragraphs = article.find_all("p")
@@ -62,7 +61,6 @@ def scrape_article(url):
         "headline": headline,
         "body": body,
     }
-    # print(article.find("h1"))
 
 
 def scrape_all_articles():
@@ -80,10 +78,8 @@ def scrape_all_articles():
                 scraped_articles.append(scraped)
     df = pd.DataFrame(scraped_articles)
     print("Rows before saving:", len(df))
-    # print("Saving to: ./data/news.csv")
-    df.to_csv("./data/news.csv", index=False, encoding="utf-8")
+
     df.insert(0, "id", range(1, len(df) + 1))
-    df.to_csv("./data/news", index=False, encoding="utf-8")
     df.to_csv("./data/news.csv", index=False, encoding="utf-8")
 
 
